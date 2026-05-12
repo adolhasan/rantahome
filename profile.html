@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rent A Home - Login Required</title>
+
+  <link rel="shortcut icon" href="img/favicon.png" type="image/x-icon">
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet" />
+  
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    /* LOGIN PAGE STYLES */
+    .login-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.8);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 10000;
+    }
+
+    .login-box {
+      background: white;
+      padding: 40px;
+      border-radius: 20px;
+      width: 100%;
+      max-width: 400px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+      text-align: center;
+    }
+
+    .login-box h2 {
+      color: #2575fc;
+      margin-bottom: 30px;
+      font-size: 28px;
+    }
+
+    .login-group {
+      margin-bottom: 20px;
+      text-align: left;
+    }
+
+    .login-group label {
+      display: block;
+      margin-bottom: 8px;
+      color: #333;
+      font-weight: bold;
+    }
+
+    .login-group input {
+      width: 100%;
+      padding: 15px;
+      border: 2px solid #ddd;
+      border-radius: 10px;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+
+    .login-group input:focus {
+      outline: none;
+      border-color: #2575fc;
+    }
+
+    .login-btn {
+      width: 100%;
+      background: #2575fc;
+      color: white;
+      border: none;
+      padding: 15px;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: 0.3s;
+    }
+
+    .login-btn:hover {
+      background: #1b5edc;
+    }
+
+    .register-link {
+      margin-top: 20px;
+      color: #2575fc;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    .register-link:hover {
+      color: #1b5edc;
+    }
+
+    .error-msg {
+      background: #ff4d4d;
+      color: white;
+      padding: 12px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      display: none;
+    }
+
+    /* HIDE MAIN CONTENT UNTIL LOGIN */
+    .container {
+      display: none;
+    }
+
+    /* MAIN APP STYLES (YOUR ORIGINAL STYLES) */
+    body{
+      background: linear-gradient(135deg, #ebebeb, #ffffff);
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      padding:20px;
+    }
+
+    .container{
+      width:100%;
+      max-width:1100px;
+      background:#fff;
+      border-radius:20px;
+      padding:25px;
+      display:flex;
+      gap:25px;
+      box-shadow:0 10px 30px rgba(0,0,0,0.2);
+    }
+
+    /* LEFT PANEL */
+    .left{
+      width:28%;
+      background:#f8f9ff;
+      padding:20px;
+      border-radius:15px;
+    }
+
+    .profile-box img{
+      width:130px;
+      height:130px;
+      border-radius:50%;
+      border:4px solid #2575fc;
+      object-fit:cover;
+      display:block;
+      margin:auto;
+    }
+
+    .change-btn{
+      display:block;
+      margin:15px auto;
+      background:#2575fc;
+      color:#fff;
+      border:none;
+      padding:10px 15px;
+      border-radius:10px;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    .change-btn:hover{
+      background:#1b5edc;
+    }
+
+    /* MENU */
+    .section{
+      margin-top:25px;
+    }
+
+    .section h3{
+      margin-bottom:10px;
+      color:#2575fc;
+      font-size:14px;
+    }
+
+    .section p{
+      background:#fff;
+      padding:10px;
+      margin-bottom:8px;
+      border-radius:8px;
+      box-shadow:0 2px 5px rgba(0,0,0,0.05);
+      font-size:14px;
+    }
+
+    /* RIGHT */
+    .right{
+      width:72%;
+    }
+
+    /* TOP */
+    .top{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-bottom:20px;
+    }
+
+    .name{
+      font-size:26px;
+      font-weight:bold;
+      color:#222;
+    }
+
+    .job{
+      color:#2575fc;
+      font-size:14px;
+      margin-top:4px;
+    }
+
+    .edit-profile{
+      background:#2575fc;
+      color:#fff;
+      border:none;
+      padding:10px 18px;
+      border-radius:10px;
+      cursor:pointer;
+    }
+
+    /* INFO */
+    .info{
+      background:#f4f7ff;
+      padding:15px;
+      border-radius:12px;
+      margin-bottom:20px;
+    }
+
+    .info p{
+      margin:8px 0;
+      font-size:14px;
+    }
+
+    .info span{
+      color:#2575fc;
+      font-weight:bold;
+    }
+
+    /* LOGOUT BUTTON */
+    .logout-btn {
+      background: #ff4d4d;
+      color: white;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+      margin-left: 10px;
+    }
+
+    .logout-btn:hover {
+      background: #cc0000;
+    }
+
+    /* POST */
+    .post-section h2{
+      margin-bottom:10px;
+    }
+
+    .post-input{
+      width:100%;
+      min-height:90px;
+      padding:12px;
+      border-radius:10px;
+      border:1px solid #ddd;
+      outline:none;
+    }
+
+    .post-btn{
+      margin-top:10px;
+      background:#2575fc;
+      color:#fff;
+      border:none;
+      padding:10px 15px;
+      border-radius:10px;
+      cursor:pointer;
+    }
+
+    /* POSTS */
+    .post{
+      background:#f7f9ff;
+      padding:15px;
+      border-radius:12px;
+      margin-top:15px;
+      box-shadow:0 5px 15px rgba(0,0,0,0.05);
+    }
+
+    .post img{
+      width:100%;
+      border-radius:10px;
+      margin-top:10px;
+    }
+
+    .post-buttons{
+      margin-top:10px;
+      display:flex;
+      gap:10px;
+    }
+
+    .edit-btn{
+      background:#ffb300;
+      border:none;
+      padding:8px 12px;
+      border-radius:8px;
+      color:#fff;
+      cursor:pointer;
+    }
+
+    .delete-btn{
+      background:#ff4d4d;
+      border:none;
+      padding:8px 12px;
+      border-radius:8px;
+      color:#fff;
+      cursor:pointer;
+    }
+
+    /* RESPONSIVE */
+    @media(max-width:900px){
+      .container{
+        flex-direction:column;
+      }
+
+      .left,.right{
+        width:100%;
+      }
+    }
+  </style>
+  
+</head>
+
+<body>
+
+  <!-- LOGIN OVERLAY -->
+  <div class="login-overlay" id="loginOverlay">
+    <div class="login-box">
+      <h2>🔐 Login Required</h2>
+      <div class="error-msg" id="errorMsg"></div>
+      
+      <div class="login-group">
+        <label>Username</label>
+        <input type="text" id="username" placeholder="Enter username">
+      </div>
+      
+      <div class="login-group">
+        <label>Password</label>
+        <input type="password" id="password" placeholder="Enter password">
+      </div>
+      
+      <button class="login-btn" onclick="loginUser()">Login</button>
+      
+      <div class="register-link" onclick="showRegister()">
+        Don't have account? Register Now
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN APP (HIDDEN UNTIL LOGIN) -->
+  <div class="container" id="mainApp">
+
+    <!-- LEFT SIDE -->
+    <div class="left">
+      <div class="profile-box">
+        <img id="profileImage" src="https://i.pravatar.cc/300" alt="Profile">
+        <br>
+        <input type="file" id="profileInput" hidden>
+        <button class="change-btn" onclick="document.getElementById('profileInput').click()">
+          Change Photo
+        </button>
+      </div>
+
+      <div class="section">
+        <div style="margin-top:30px;">
+          <h3 style="color:chocolate;margin-bottom:15px;font-size:15px;letter-spacing:1px;"> MENU </h3> 
+          <a href="index.html" style=" display:block;text-decoration:none; 
+          background:#f3f3f3; color:#333;padding:12px 15px;  
+          margin-bottom:12px;border-radius:8px;font-size:15px;        
+          font-weight:bold;border-left:5px solid #00a2ff;    ">
+          🏠 Home Page </a> 
+          <a href="contact.html"
+          style="display:block;text-decoration:none;
+          background:#f3f3f3; color:#333;
+           padding:12px 15px;margin-bottom:12px;border-radius:8px; font-size:15px; font-weight:bold; 
+            border-left:5px solid #00a2ff;    ">
+          👤 Contact Us </a> 
+          <a href="news.html"
+          style=" display:block;  text-decoration:none;  
+          background:#f3f3f3; color:#333;   padding:12px 15px;        
+          margin-bottom:12px;        border-radius:8px;        font-size:15px;      
+            font-weight:bold;        border-left:5px solid #00a2ff;    ">
+          🌐 News </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT SIDE -->
+    <div class="right">
+      <div class="top">
+        <div>
+          <div class="name" id="userName">Kshiti Ghelani</div>
+        </div>
+        <div>
+          <button class="edit-profile" onclick="editProfile()">Edit Profile</button>
+          <button class="logout-btn" onclick="logout()">Logout</button>
+        </div>
+      </div>
+
+      <div class="info">
+        <p>User Id : <span id="userId">123</span></p>
+        <p>Email : <span id="userEmail">xyz@gmail.com</span></p>
+        <p>Phone : <span id="userPhone">123456789</span></p>
+        <p>Username : <span id="displayUsername"></span></p>
+      </div>
+
+      <!-- POST AREA -->
+      <div class="post-section">
+        <h2>Create Post</h2>
+        <textarea class="post-input" id="postText" placeholder="Write something..."></textarea>
+        <div class="upload-area">
+          <input type="file" id="postImage" accept="image/*">
+          <br>
+          <button class="post-btn" onclick="createPost()">Upload Post</button>
+        </div>
+      </div>
+
+      <!-- POSTS -->
+      <div class="posts" id="posts"></div>
+    </div>
+  </div>
+
+  <script>
+    async function loginUser() {
+  const username = document.getElementById('username').value.trim();
+  const password = document.getElementById('password').value.trim();
+
+  if (!username || !password) {
+    alert("Fill all fields");
+    return;
+  }
+
+  try {
+    const res = await fetch("login.txt");
+    const data = await res.text();
+
+    let fileUser = "";
+    let filePass = "";
+
+    const lines = data.split("\n");
+
+    lines.forEach(line => {
+      if (line.includes("user:")) {
+        fileUser = line.replace("user:", "").trim();
+      }
+      if (line.includes("pass:")) {
+        filePass = line.replace("pass:", "").trim();
+      }
+    });
+
+    // LOGIN CHECK
+    if (username === fileUser && password === filePass) {
+
+      localStorage.setItem("currentUser", username);
+
+      document.getElementById('loginOverlay').style.display = 'none';
+      document.getElementById('mainApp').style.display = 'flex';
+      document.getElementById('displayUsername').textContent = username;
+
+      loadProfile();
+      loadPosts();
+
+    } else {
+      alert("Invalid username or password ❌");
+    }
+
+  } catch (error) {
+    alert("login.txt file load error");
+    console.log(error);
+  }
+}
+    /* =========================
+       PROFILE IMAGE CHANGE
+    ========================= */
+    const profileInput = document.getElementById("profileInput");
+    profileInput.addEventListener("change", function () {
+      const file = this.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          document.getElementById("profileImage").src = e.target.result;
+        }
+        reader.readAsDataURL(file);
+      }
+    });
+
+    /* =========================
+       CREATE POST
+    ========================= */
+    function createPost() {
+      const text = document.getElementById("postText").value;
+      const imageInput = document.getElementById("postImage");
+      const file = imageInput.files[0];
+
+      if (text.trim() === "" && !file) {
+        alert("Write something or upload image");
+        return;
+      }
+
+      const post = document.createElement("div");
+      post.classList.add("post");
+
+      let imageHTML = "";
+      if (file) {
+        const imageURL = URL.createObjectURL(file);
+        imageHTML = `<img src="${imageURL}">`;
+      }
+
+      post.innerHTML = `
+        <div class="post-text">${text}</div>
+        ${imageHTML}
+        <div class="post-buttons">
+          <button class="edit-btn">Edit</button>
+          <button class="delete-btn">Delete</button>
+        </div>
+      `;
+
+      /* DELETE POST */
+      post.querySelector(".delete-btn").addEventListener("click", function () {
+        post.remove();
+      });
+
+      /* EDIT POST */
+      post.querySelector(".edit-btn").addEventListener("click", function () {
+        const textElement = post.querySelector(".post-text");
+        const newText = prompt("Edit your post", textElement.innerText);
+        if (newText !== null && newText.trim() !== "") {
+          textElement.innerText = newText;
+        }
+      });
+
+      document.getElementById("posts").prepend(post);
+      document.getElementById("postText").value = "";
+      imageInput.value = "";
+    }
+
+    /* =========================
+       EDIT PROFILE
+    ========================= */
+    function editProfile() {
+      const nameEl = document.querySelector(".name");
+      const infoSpans = document.querySelectorAll(".info span");
+
+      const newName = prompt("Enter New Name", nameEl ? nameEl.innerText : "");
+      const newUserId = prompt("Enter New User Id", infoSpans[0]?.innerText || "");
+      const newEmail = prompt("Enter New Email", infoSpans[1]?.innerText || "");
+      const newPhone = prompt("Enter New Phone", infoSpans[2]?.innerText || "");
+
+      if (newName && nameEl) nameEl.innerText = newName;
+      if (newUserId) infoSpans[0].innerText = newUserId;
+      if (newEmail) infoSpans[1].innerText = newEmail;
+      if (newPhone) infoSpans[2].innerText = newPhone;
+    }
+  </script>
+
+</body>
+</html>
